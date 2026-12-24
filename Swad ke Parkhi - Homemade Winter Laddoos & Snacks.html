@@ -340,7 +340,7 @@
   </div>
 
   <!-- USER SIGN-IN / PROFILE MODAL -->
-  <div id="profileModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="profileModal" class="fixed inset-0 z-[60] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-cream rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gold/50">
       <div class="flex items-center justify-between mb-4">
         <h3 class="font-serif text-2xl font-bold text-maroon">Customer Details</h3>
@@ -405,8 +405,8 @@
             <a id="upiPaytmLink" href="#" class="py-2 rounded-lg bg-maroon/5 hover:bg-maroon/15 border border-gold/30 text-xs font-bold text-maroon">Paytm</a>
           </div>
           <div class="text-left">
-            <label class="block text-[11px] font-bold text-maroon mb-1">Transaction Ref / UTR (optional)</label>
-            <input id="checkoutUtrInput" type="text" placeholder="Enter 12-digit UTR or leave blank to confirm later" class="w-full px-3 py-2 rounded-lg border border-gold/50 text-xs focus:outline-none focus:ring-2 focus:ring-saffron" />
+            <label for="checkoutUtrInput" class="block text-[11px] font-bold text-maroon mb-1">Transaction Ref / UTR *</label>
+            <input id="checkoutUtrInput" type="text" inputmode="numeric" maxlength="12" required placeholder="12-digit UTR from your UPI app after paying" class="w-full px-3 py-2 rounded-lg border border-gold/50 text-xs focus:outline-none focus:ring-2 focus:ring-saffron" />
           </div>
         </div>
 
@@ -476,7 +476,6 @@
         <h3 class="font-serif text-xl font-bold text-maroon">Admin Login</h3>
         <button onclick="closeModal('adminAuthModal')" class="text-2xl leading-none">&times;</button>
       </div>
-      <p class="text-xs text-maroon/75">Default password: <code class="bg-gold/20 px-1.5 py-0.5 rounded font-bold">swad2026</code></p>
       <form onsubmit="handleAdminLogin(event)" class="space-y-3">
         <input id="adminPasswordInput" type="password" required placeholder="Enter Admin Password" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/50 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-saffron" />
         <button type="submit" class="w-full py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-semibold text-sm">Unlock Admin Panel</button>
@@ -567,7 +566,7 @@
         instagramUrl: 'https://www.instagram.com/swad_ke_parkhi/',
         upiId: 'swadkeparkhi@okicici',
         upiQrImage: '',
-        adminPassword: 'swad2026'
+        adminPasswordHash: '96e92769989183f500ee9f57572af5929fc46539fd2f651524ba81c9489f7913'
       },
       sections: [
         { id: 'winter-laddoos', name: 'Winter Laddoos' },
@@ -721,6 +720,15 @@
 
     function closeModal(id) {
       document.getElementById(id).classList.add('hidden');
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+
+    async function sha256Hex(text) {
+      const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(bytes)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
 
     // =========================================================
@@ -919,6 +927,8 @@
       renderSiteSettings();
       closeModal('profileModal');
       showToast(`Welcome, ${state.user.name}!`);
+      const drawerOpen = !document.getElementById('cartDrawer').classList.contains('hidden');
+      if (drawerOpen && cart.length > 0) proceedToCheckoutStep2();
     }
 
     function signOutUser() {
@@ -1011,8 +1021,8 @@
       }
       const { total } = getCartSummary();
       document.getElementById('checkoutCustomerInfo').innerHTML = `
-        <div><strong>${state.user.name}</strong> • ${state.user.phone}</div>
-        <div class="mt-0.5">${state.user.address}</div>
+        <div><strong>${escapeHtml(state.user.name)}</strong> • ${escapeHtml(state.user.phone)}</div>
+        <div class="mt-0.5">${escapeHtml(state.user.address)}</div>
       `;
       const upiId = state.settings.upiId;
       document.getElementById('checkoutUpiId').textContent = upiId;
@@ -1074,7 +1084,14 @@
 
     function placeOrder() {
       const { subtotal, shipping, total } = getCartSummary();
-      const utr = (document.getElementById('checkoutUtrInput').value || '').trim();
+      const utrInput = document.getElementById('checkoutUtrInput');
+      const utr = (utrInput.value || '').replace(/\s/g, '');
+      if (!/^\d{12}$/.test(utr)) {
+        showToast('Please pay via UPI and enter the 12-digit UTR number.');
+        utrInput.focus();
+        return;
+      }
+      utrInput.value = '';
       const orderId = 'SKP-' + String(Math.floor(100000 + Math.random() * 900000));
       const newOrder = {
         id: orderId,
@@ -1084,7 +1101,7 @@
         subtotal,
         shipping,
         total,
-        utr: utr || 'Pending Verification',
+        utr,
         status: 'Order Received',
         estDate: '',
         estTime: '',
@@ -1125,11 +1142,11 @@
               <span class="px-2.5 py-0.5 rounded-full bg-basil/15 text-basil font-bold text-xs">${o.status}</span>
             </div>
             <div class="text-xs text-maroon/80">${o.items.map(i => `${i.name} (${i.weight}) x${i.qty}`).join(', ')}</div>
-            <div class="flex justify-between font-bold text-maroon"><span>Total: ₹${o.total}</span><span class="text-xs font-normal text-maroon/70">UTR: ${o.utr}</span></div>
+            <div class="flex justify-between font-bold text-maroon"><span>Total: ₹${o.total}</span><span class="text-xs font-normal text-maroon/70">UTR: ${escapeHtml(o.utr)}</span></div>
             <div class="bg-cream rounded-lg p-2.5 text-xs grid sm:grid-cols-2 gap-1.5 border border-gold/25">
-              <div><strong>Est. Delivery:</strong> ${o.estDate || 'To be updated'} ${o.estTime || ''}</div>
-              <div><strong>Courier:</strong> ${o.courier || 'To be assigned'}</div>
-              <div class="sm:col-span-2"><strong>Tracking ID:</strong> ${o.trackingId || 'Will be updated after dispatch'}</div>
+              <div><strong>Est. Delivery:</strong> ${escapeHtml(o.estDate || 'To be updated')} ${escapeHtml(o.estTime || '')}</div>
+              <div><strong>Courier:</strong> ${escapeHtml(o.courier || 'To be assigned')}</div>
+              <div class="sm:col-span-2"><strong>Tracking ID:</strong> ${escapeHtml(o.trackingId || 'Will be updated after dispatch')}</div>
             </div>
           </div>
         `).join('');
@@ -1174,7 +1191,7 @@
       const msg = (input.value || '').trim();
       if (!msg) return;
       input.value = '';
-      addChatMsg('user', msg);
+      addChatMsg('user', escapeHtml(msg));
       const q = msg.toLowerCase();
 
       setTimeout(() => {
@@ -1202,7 +1219,7 @@
           const idMatch = msg.toUpperCase().match(/SKP-\d{6}/);
           let found = idMatch ? state.orders.find(o => o.id === idMatch[0]) : (state.user ? state.orders.find(o => o.customer.phone === state.user.phone) : state.orders[0]);
           if (found) {
-            addChatMsg('bot', `Order <strong>${found.id}</strong><br>Status: <strong>${found.status}</strong><br>Est. Delivery: ${found.estDate || 'Updating soon'} ${found.estTime || ''}<br>Courier: ${found.courier || 'Pending'}<br>Tracking ID: ${found.trackingId || 'Pending'}`);
+            addChatMsg('bot', `Order <strong>${found.id}</strong><br>Status: <strong>${found.status}</strong><br>Est. Delivery: ${escapeHtml(found.estDate || 'Updating soon')} ${escapeHtml(found.estTime || '')}<br>Courier: ${escapeHtml(found.courier || 'Pending')}<br>Tracking ID: ${escapeHtml(found.trackingId || 'Pending')}`);
           } else {
             addChatMsg('bot', `I couldn't find an order yet. You can share your Order ID (e.g. SKP-123456) or place an order from our shop!`);
           }
@@ -1242,15 +1259,25 @@
       document.getElementById('adminAuthModal').classList.remove('hidden');
     }
 
-    function handleAdminLogin(e) {
+    async function handleAdminLogin(e) {
       e.preventDefault();
       const val = document.getElementById('adminPasswordInput').value;
-      if (val === state.settings.adminPassword) {
+      const s = state.settings;
+      const legacyMatch = typeof s.adminPassword === 'string' && s.adminPassword !== '' && val === s.adminPassword;
+      const hashMatch = (await sha256Hex(val)) === s.adminPasswordHash;
+      if (legacyMatch || (!s.adminPassword && hashMatch)) {
+        if (legacyMatch) {
+          // Migrate older saved state that stored the password in plain text.
+          s.adminPasswordHash = await sha256Hex(val);
+          delete s.adminPassword;
+          saveState();
+        }
+        document.getElementById('adminPasswordInput').value = '';
         closeModal('adminAuthModal');
         document.getElementById('adminPanelModal').classList.remove('hidden');
         switchAdminTab('orders');
       } else {
-        showToast('Incorrect password! Default is swad2026');
+        showToast('Incorrect password.');
       }
     }
 
@@ -1283,21 +1310,21 @@
                 <div class="bg-white rounded-xl p-4 border border-gold/40 space-y-3 text-xs">
                   <div class="flex flex-wrap justify-between gap-2 border-b border-gold/20 pb-2">
                     <div><strong class="text-sm text-maroon">${o.id}</strong> • ${o.createdAt}</div>
-                    <div class="font-bold text-saffron text-sm">₹${o.total} (UTR: ${o.utr})</div>
+                    <div class="font-bold text-saffron text-sm">₹${o.total} (UTR: ${escapeHtml(o.utr)})</div>
                   </div>
                   <div class="grid md:grid-cols-2 gap-2 text-maroon/85">
-                    <div><strong>Customer:</strong> ${o.customer.name} (${o.customer.phone})</div>
-                    <div><strong>Address:</strong> ${o.customer.address}</div>
+                    <div><strong>Customer:</strong> ${escapeHtml(o.customer.name)} (${escapeHtml(o.customer.phone)})</div>
+                    <div><strong>Address:</strong> ${escapeHtml(o.customer.address)}</div>
                     <div class="md:col-span-2"><strong>Items:</strong> ${o.items.map(i => `${i.name} (${i.weight}) x${i.qty}`).join(', ')}</div>
                   </div>
                   <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-2 border-t border-gold/20">
                     <select id="ord-status-${idx}" class="px-2 py-1.5 rounded border border-gold/50 bg-cream">
                       ${['Order Received', 'Preparing Fresh Batch', 'Packed', 'Dispatched', 'Delivered', 'Cancelled'].map(s => `<option ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
                     </select>
-                    <input id="ord-date-${idx}" type="text" placeholder="Est. Date" value="${o.estDate || ''}" class="px-2 py-1.5 rounded border border-gold/50" />
-                    <input id="ord-time-${idx}" type="text" placeholder="Est. Time" value="${o.estTime || ''}" class="px-2 py-1.5 rounded border border-gold/50" />
-                    <input id="ord-courier-${idx}" type="text" placeholder="Courier Name" value="${o.courier || ''}" class="px-2 py-1.5 rounded border border-gold/50" />
-                    <input id="ord-track-${idx}" type="text" placeholder="Tracking ID" value="${o.trackingId || ''}" class="px-2 py-1.5 rounded border border-gold/50" />
+                    <input id="ord-date-${idx}" type="text" placeholder="Est. Date" value="${escapeHtml(o.estDate || '')}" class="px-2 py-1.5 rounded border border-gold/50" />
+                    <input id="ord-time-${idx}" type="text" placeholder="Est. Time" value="${escapeHtml(o.estTime || '')}" class="px-2 py-1.5 rounded border border-gold/50" />
+                    <input id="ord-courier-${idx}" type="text" placeholder="Courier Name" value="${escapeHtml(o.courier || '')}" class="px-2 py-1.5 rounded border border-gold/50" />
+                    <input id="ord-track-${idx}" type="text" placeholder="Tracking ID" value="${escapeHtml(o.trackingId || '')}" class="px-2 py-1.5 rounded border border-gold/50" />
                   </div>
                   <button onclick="updateOrderDetails(${idx})" class="px-4 py-1.5 rounded-lg bg-maroon text-white font-semibold">Save Tracking Update</button>
                 </div>
@@ -1311,8 +1338,8 @@
               ${state.grievances.map((g, idx) => `
                 <div class="bg-white rounded-xl p-3 border border-gold/30 flex flex-wrap justify-between items-center gap-2 text-xs">
                   <div>
-                    <strong class="text-maroon">${g.id}</strong> • ${g.customer} (${g.time})
-                    <div class="mt-0.5 text-maroon/80">${g.message}</div>
+                    <strong class="text-maroon">${g.id}</strong> • ${escapeHtml(g.customer)} (${escapeHtml(g.time)})
+                    <div class="mt-0.5 text-maroon/80 whitespace-pre-wrap">${escapeHtml(g.message)}</div>
                   </div>
                   <button onclick="toggleGrievanceResolved(${idx})" class="px-3 py-1 rounded-full font-bold ${g.resolved ? 'bg-basil/15 text-basil' : 'bg-saffron text-white'}">
                     ${g.resolved ? 'Resolved ✓' : 'Mark Resolved'}
@@ -1407,7 +1434,7 @@
               <div><label class="font-bold block mb-1">Instagram Handle</label><input id="st-igh" value="${s.instagramHandle}" class="w-full px-3 py-2 rounded-lg border border-gold/50" /></div>
               <div><label class="font-bold block mb-1">Instagram URL</label><input id="st-igu" value="${s.instagramUrl}" class="w-full px-3 py-2 rounded-lg border border-gold/50" /></div>
               <div><label class="font-bold block mb-1">UPI ID (GPay/PhonePe/Paytm)</label><input id="st-upi" value="${s.upiId}" class="w-full px-3 py-2 rounded-lg border border-gold/50" /></div>
-              <div><label class="font-bold block mb-1">Admin Password</label><input id="st-pass" value="${s.adminPassword}" class="w-full px-3 py-2 rounded-lg border border-gold/50" /></div>
+              <div><label for="st-pass" class="font-bold block mb-1">New Admin Password</label><input id="st-pass" type="password" autocomplete="new-password" minlength="8" placeholder="Leave blank to keep current" class="w-full px-3 py-2 rounded-lg border border-gold/50" /></div>
               <div>
                 <label class="font-bold block mb-1">Upload Owner Photo</label>
                 <input type="file" accept="image/*" onchange="compressSettingImg(event, 'ownerPhoto')" class="text-xs" />
@@ -1442,9 +1469,15 @@
 
     function exportOrdersCsv() {
       const headers = ['OrderID', 'Date', 'CustomerName', 'Mobile', 'Address', 'Total', 'Status', 'UTR', 'Courier', 'TrackingID'];
-      const rows = state.orders.map(o => [o.id, o.createdAt, o.customer.name, o.customer.phone, `"${o.customer.address.replace(/"/g, '""')}"`, o.total, o.status, o.utr, o.courier, o.trackingId].join(','));
-      const csv = [headers.join(','), ...rows].join('\n');
-      const blob = new Blob([csv], { type: 'text/csv' });
+      const csvCell = value => {
+        let text = String(value ?? '');
+        // Prefix formula-like values so spreadsheets don't execute them.
+        if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+        return `"${text.replace(/"/g, '""')}"`;
+      };
+      const rows = state.orders.map(o => [o.id, o.createdAt, o.customer.name, o.customer.phone, o.customer.address, o.total, o.status, o.utr, o.courier, o.trackingId].map(csvCell).join(','));
+      const csv = [headers.map(csvCell).join(','), ...rows].join('\r\n');
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -1550,7 +1583,7 @@
       showToast('Section deleted.');
     }
 
-    function saveAdminSettings(e) {
+    async function saveAdminSettings(e) {
       e.preventDefault();
       const s = state.settings;
       s.brandName = document.getElementById('st-brand').value.trim();
@@ -1570,13 +1603,23 @@
       s.instagramHandle = document.getElementById('st-igh').value.trim();
       s.instagramUrl = document.getElementById('st-igu').value.trim();
       s.upiId = document.getElementById('st-upi').value.trim();
-      s.adminPassword = document.getElementById('st-pass').value.trim() || 'swad2026';
+      const newPass = document.getElementById('st-pass').value;
+      if (newPass) {
+        if (newPass.length < 8) {
+          showToast('Admin password must be at least 8 characters.');
+          return;
+        }
+        s.adminPasswordHash = await sha256Hex(newPass);
+        delete s.adminPassword;
+      }
       saveState();
       renderSiteSettings();
       showToast('All settings saved!');
     }
 
     function resetAllData() {
+      const ok = confirm(`Reset everything to defaults?\n\nThis permanently deletes ${state.orders.length} order(s), ${state.grievances.length} grievance(s), and all product, section and settings changes on this device. Export your orders CSV first if you need them.`);
+      if (!ok) return;
       localStorage.removeItem(STORAGE_KEY);
       state = JSON.parse(JSON.stringify(DEFAULT_DATA));
       cart = [];
