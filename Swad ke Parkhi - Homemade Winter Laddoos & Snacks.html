@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swad ke Parkhi | Homemade Winter Laddoos & Everyday Snacks • Dhar, MP</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFF8F0',
+            maroon: '#6B1D1D',
+            'maroon-dark': '#4E1313',
+            saffron: '#D95D24',
+            'saffron-dark': '#B84A1A',
+            gold: '#D49A3A',
+            basil: '#2E6F40',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background-color: #FFF8F0; color: #2D1810; }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #FFF8F0; }
+    ::-webkit-scrollbar-thumb { background: #D49A3A; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #6B1D1D; }
+    /* Subtle pattern for hero */
+    .hero-pattern {
+      background-color: #6B1D1D;
+      background-image: radial-gradient(rgba(212, 154, 58, 0.16) 1.5px, transparent 1.5px),
+                        radial-gradient(rgba(217, 93, 36, 0.14) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+    .toast-anim {
+      animation: slideUpFade 0.25s ease-out;
+    }
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div id="announcementBar" class="bg-basil text-white text-xs sm:text-sm font-medium py-2 px-4 text-center">
+    <span id="announcementText">Handmade in small batches in Dhar, MP • Zero preservatives • Free delivery on orders above ₹799</span>
+  </div>
+
+  <!-- HEADER & NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-gold/30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-2.5 shrink-0">
+          <div class="w-10 h-10 rounded-full bg-maroon text-gold flex items-center justify-center shadow-md border border-gold/60 font-serif font-bold text-lg">
+            S
+          </div>
+          <div class="leading-tight">
+            <div id="brandNameHeader" class="font-serif font-bold text-maroon text-lg sm:text-xl tracking-tight">Swad ke Parkhi</div>
+            <div id="brandLocationHeader" class="text-[11px] text-saffron font-semibold tracking-wide uppercase">Dhar, Madhya Pradesh</div>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-maroon/90">
+          <a href="#shop" class="hover:text-saffron transition">Shop</a>
+          <a href="#about" class="hover:text-saffron transition">About Us</a>
+          <a href="#contact" class="hover:text-saffron transition">Contact</a>
+          <button onclick="openTrackOrderModal()" class="hover:text-saffron transition cursor-pointer">Track Order</button>
+          <button onclick="openAdminAuth()" class="px-3 py-1.5 rounded-full bg-maroon/10 text-maroon hover:bg-maroon hover:text-white transition font-semibold text-xs">Admin Panel</button>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-2">
+          <button onclick="openProfileModal()" id="userBtn" class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-white border border-gold/40 text-maroon hover:border-saffron transition text-xs sm:text-sm font-medium shadow-sm">
+            <svg class="w-4 h-4 text-saffron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            <span id="userBtnLabel" class="hidden sm:inline">Sign In</span>
+          </button>
+
+          <button onclick="openCartDrawer()" class="relative flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-saffron hover:bg-saffron-dark text-white transition text-xs sm:text-sm font-semibold shadow-md">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            <span class="hidden sm:inline">Cart</span>
+            <span id="cartBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-[11px] font-bold bg-maroon text-gold rounded-full">0</span>
+          </button>
+
+          <!-- Mobile menu button -->
+          <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-maroon hover:bg-maroon/10" aria-label="Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-gold/20 flex flex-col gap-2 text-sm font-medium text-maroon">
+        <a href="#shop" onclick="toggleMobileMenu()" class="py-1.5 px-2 rounded hover:bg-gold/15">Shop</a>
+        <a href="#about" onclick="toggleMobileMenu()" class="py-1.5 px-2 rounded hover:bg-gold/15">About Us</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="py-1.5 px-2 rounded hover:bg-gold/15">Contact</a>
+        <button onclick="toggleMobileMenu(); openTrackOrderModal();" class="text-left py-1.5 px-2 rounded hover:bg-gold/15">Track Order</button>
+        <button onclick="toggleMobileMenu(); openAdminAuth();" class="text-left py-1.5 px-2 rounded bg-maroon/10 text-maroon font-semibold">Admin Panel</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="top" class="hero-pattern text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex flex-wrap items-center gap-2 bg-basil/95 text-white text-xs font-semibold px-3.5 py-1.5 rounded-full shadow border border-white/20">
+            <span class="w-2 h-2 rounded-full bg-gold"></span>
+            <span id="heroBadgeText">Small-Batch • No Preservatives • Homemade in Dhar, MP</span>
+          </div>
+          <h1 id="heroHeadline" class="font-serif text-3xl sm:text-5xl font-bold leading-tight text-cream">
+            Warm Winter Laddoos &amp; Authentic Everyday Snacks
+          </h1>
+          <p id="heroSubheadline" class="text-cream/90 text-sm sm:text-base max-w-2xl leading-relaxed">
+            Crafted in small home batches using pure desi ghee, jaggery, and hand-roasted spices in Dhar, Madhya Pradesh. Zero preservatives, delivered fresh to your doorstep.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#shop" class="px-6 py-3 rounded-full bg-saffron hover:bg-saffron-dark text-white font-semibold text-sm shadow-lg transition">
+              Shop Fresh Batch
+            </a>
+            <button onclick="openTrackOrderModal()" class="px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 text-cream border border-gold/50 font-semibold text-sm transition">
+              Track My Order
+            </button>
+            <button onclick="openWhatsAppGeneral()" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#25D366] hover:bg-[#1fb858] text-white font-semibold text-sm shadow-md transition">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+              WhatsApp Us
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Right Visual Highlights -->
+        <div class="lg:col-span-5">
+          <div class="bg-cream text-maroon rounded-2xl p-5 shadow-2xl border-2 border-gold/60 space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="rounded-xl bg-maroon/5 border border-gold/30 p-3 text-center">
+                <div class="text-2xl font-serif font-bold text-maroon">100%</div>
+                <div class="text-xs font-medium text-maroon/80">Pure Desi Ghee &amp; Gud</div>
+              </div>
+              <div class="rounded-xl bg-basil/10 border border-basil/30 p-3 text-center">
+                <div class="text-2xl font-serif font-bold text-basil">0%</div>
+                <div class="text-xs font-medium text-basil">Preservatives Added</div>
+              </div>
+              <div class="rounded-xl bg-saffron/10 border border-saffron/30 p-3 text-center">
+                <div class="text-2xl font-serif font-bold text-saffron">Small</div>
+                <div class="text-xs font-medium text-maroon/80">Fresh Home Batches</div>
+              </div>
+              <div class="rounded-xl bg-gold/15 border border-gold/40 p-3 text-center">
+                <div class="text-2xl font-serif font-bold text-maroon">Pan India</div>
+                <div class="text-xs font-medium text-maroon/80">Safe Packed Delivery</div>
+              </div>
+            </div>
+            <!-- Upfront PIN Code Delivery Checker -->
+            <div class="pt-2 border-t border-gold/30">
+              <label for="pinInput" class="block text-xs font-bold uppercase tracking-wider text-maroon mb-1.5">
+                Check Delivery Timeline &amp; Shipping Fee
+              </label>
+              <div class="flex gap-2">
+                <input id="pinInput" type="text" maxlength="6" inputmode="numeric" placeholder="Enter 6-digit PIN (e.g. 454001)" class="flex-1 px-3.5 py-2.5 rounded-xl border border-gold/60 bg-white text-sm text-maroon focus:outline-none focus:ring-2 focus:ring-saffron" />
+                <button onclick="checkPinCode()" class="px-4 py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white text-sm font-semibold transition shrink-0">
+                  Check
+                </button>
+              </div>
+              <div id="pinResult" class="mt-2 text-xs text-maroon/80 min-h-[20px]">
+                Dhar (454001): Same/Next day • MP: 2–3 days • Rest of India: 4–5 days
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOREFRONT SECTION -->
+  <section id="shop" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-saffron">Freshly Made to Order</span>
+        <h2 class="font-serif text-3xl font-bold text-maroon mt-1">Our Homemade Delicacies</h2>
+      </div>
+      <!-- Search Bar -->
+      <div class="relative w-full md:w-72">
+        <input id="searchInput" type="text" oninput="renderProducts()" placeholder="Search laddoos, sev, ingredients..." class="w-full pl-9 pr-4 py-2.5 rounded-full border border-gold/50 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-saffron" />
+        <svg class="w-4 h-4 text-maroon/50 absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+      </div>
+    </div>
+
+    <!-- Category Tabs -->
+    <div id="categoryTabs" class="flex flex-wrap gap-2 mb-8"></div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+  </section>
+
+  <!-- ABOUT THE OWNER & CONTACT SECTION -->
+  <section id="about" class="bg-white/80 border-y border-gold/30 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <!-- Owner Card -->
+        <div class="lg:col-span-7 bg-cream rounded-2xl p-6 sm:p-8 border border-gold/40 shadow-sm">
+          <div class="flex flex-col sm:flex-row gap-6 items-start sm:items-center">
+            <img id="ownerPhotoDisplay" src="https://placehold.co/240x240/6B1D1D/FFF8F0?text=Swad+ke+Parkhi" alt="Owner Photo" class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl object-cover border-2 border-gold shadow-md shrink-0" />
+            <div class="space-y-2">
+              <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-basil bg-basil/10 px-2.5 py-1 rounded-full">
+                About the Owner
+              </div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-maroon">Taste You Can Trust</h2>
+              <p id="ownerBioDisplay" class="text-sm text-maroon/85 leading-relaxed"></p>
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3 mt-6 pt-5 border-t border-gold/30 text-xs sm:text-sm">
+            <div class="flex items-center gap-2 text-maroon">
+              <svg class="w-4 h-4 text-saffron shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <span id="ownerEmailDisplay" class="font-medium break-all"></span>
+            </div>
+            <div class="flex items-center gap-2 text-maroon">
+              <svg class="w-4 h-4 text-basil shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              <span>Grievance: <strong id="ownerGrievanceDisplay"></strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Owners & Instagram Card -->
+        <div id="contact" class="lg:col-span-5 space-y-4">
+          <div class="bg-maroon text-cream rounded-2xl p-6 shadow-lg border border-gold/40">
+            <h3 class="font-serif text-xl font-bold text-gold mb-1">Talk Directly to the Owners</h3>
+            <p class="text-xs text-cream/80 mb-4">Confirm freshness, custom winter batches, or delivery dates before paying.</p>
+            <div id="ownerContactsContainer" class="space-y-3"></div>
+          </div>
+
+          <!-- Instagram Card -->
+          <a id="instagramLinkCard" href="https://www.instagram.com/swad_ke_parkhi/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-2xl bg-gradient-to-r from-[#833AB4] via-[#FD1D1D] to-[#F77737] text-white shadow-md hover:opacity-95 transition">
+            <div class="flex items-center gap-3">
+              <svg class="w-8 h-8 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              <div>
+                <div class="text-xs font-medium opacity-90">Follow us on Instagram</div>
+                <div id="instagramHandleDisplay" class="font-bold text-base">@swad_ke_parkhi</div>
+              </div>
+            </div>
+            <span class="px-3 py-1.5 rounded-full bg-white/20 text-xs font-semibold">Visit &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-maroon-dark text-cream/90 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-8 pb-8 border-b border-gold/20">
+        <div>
+          <div id="footerBrandName" class="font-serif text-2xl font-bold text-gold">Swad ke Parkhi</div>
+          <p id="footerLocation" class="text-sm text-cream/75 mt-1">Dhar, Madhya Pradesh</p>
+          <p class="text-xs text-cream/65 mt-2">Homemade winter laddoos &amp; everyday snacks made in small batches with zero preservatives.</p>
+        </div>
+        <div>
+          <h4 class="text-sm font-bold text-gold uppercase tracking-wider mb-3">Quick Links</h4>
+          <div class="flex flex-col gap-1.5 text-sm">
+            <a href="#shop" class="hover:text-gold transition">Shop Products</a>
+            <a href="#about" class="hover:text-gold transition">About the Owner</a>
+            <button onclick="openTrackOrderModal()" class="text-left hover:text-gold transition">Track Your Order</button>
+            <button onclick="openAdminAuth()" class="text-left hover:text-gold transition">Admin Login</button>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-sm font-bold text-gold uppercase tracking-wider mb-3">Direct Owner Contact</h4>
+          <div id="footerContactsContainer" class="space-y-2 text-xs"></div>
+          <a id="footerInstagramLink" href="https://www.instagram.com/swad_ke_parkhi/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-3 text-xs text-gold hover:underline">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            <span id="footerInstagramHandle">@swad_ke_parkhi</span>
+          </a>
+        </div>
+      </div>
+      <div class="pt-6 text-center text-xs text-cream/60">
+        &copy; <span id="currentYear">2026</span> Swad ke Parkhi • Made with love in Dhar, Madhya Pradesh.
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[100] hidden px-5 py-2.5 rounded-full bg-maroon text-cream text-xs sm:text-sm font-semibold shadow-xl border border-gold/60 toast-anim"></div>
+
+  <!-- PRODUCT DETAILS / INGREDIENTS MODAL -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-cream rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-gold/50">
+      <div class="relative">
+        <img id="modalProductImg" src="" alt="" class="w-full h-56 object-cover rounded-t-2xl" />
+        <button onclick="closeModal('productModal')" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-maroon transition">&times;</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span id="modalProductCategory" class="text-[11px] font-bold uppercase tracking-wider text-saffron"></span>
+            <h3 id="modalProductName" class="font-serif text-2xl font-bold text-maroon"></h3>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-basil/10 text-basil text-xs font-bold shrink-0">No Preservatives</span>
+        </div>
+        <p id="modalProductDesc" class="text-sm text-maroon/80"></p>
+        <div class="space-y-2.5 bg-white rounded-xl p-4 border border-gold/30 text-sm">
+          <div>
+            <span class="font-bold text-maroon">Ingredients:</span>
+            <span id="modalProductIngredients" class="text-maroon/80"></span>
+          </div>
+          <div>
+            <span class="font-bold text-basil">Freshness / Shelf Life:</span>
+            <span id="modalProductShelfLife" class="text-maroon/80"></span>
+          </div>
+          <div>
+            <span class="font-bold text-saffron">Storage Instructions:</span>
+            <span id="modalProductStorage" class="text-maroon/80"></span>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-2">
+          <button id="modalWhatsAppBtn" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1fb858] text-white text-sm font-semibold transition">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+            Confirm Freshness on WhatsApp
+          </button>
+          <button onclick="closeModal('productModal')" class="px-4 py-2.5 rounded-xl bg-maroon/10 text-maroon font-semibold text-sm hover:bg-maroon/20">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USER SIGN-IN / PROFILE MODAL -->
+  <div id="profileModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-cream rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gold/50">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif text-2xl font-bold text-maroon">Customer Details</h3>
+        <button onclick="closeModal('profileModal')" class="text-maroon/60 hover:text-maroon text-2xl leading-none">&times;</button>
+      </div>
+      <p class="text-xs text-maroon/75 mb-4">Mobile Number, Full Name, and Delivery Address are mandatory to place an order.</p>
+      <form onsubmit="saveUserProfile(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-maroon mb-1">Full Name *</label>
+          <input id="profName" type="text" required placeholder="e.g. Priya Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/50 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-saffron" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-maroon mb-1">Mobile Number (10 digits) *</label>
+          <input id="profPhone" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="e.g. 9876543210" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/50 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-saffron" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-maroon mb-1">Complete Delivery Address (with PIN) *</label>
+          <textarea id="profAddress" required rows="3" placeholder="House No., Street, Landmark, City, State, PIN code" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/50 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-saffron"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-saffron hover:bg-saffron-dark text-white font-semibold text-sm shadow-md transition">
+          Save &amp; Continue
+        </button>
+      </form>
+      <button id="signOutBtn" onclick="signOutUser()" class="hidden w-full mt-2 py-2 text-xs font-semibold text-maroon/70 hover:text-maroon">Sign Out</button>
+    </div>
+  </div>
+
+  <!-- CART & FAST 2-STEP CHECKOUT DRAWER -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex justify-end">
+    <div class="bg-cream w-full max-w-md h-full flex flex-col shadow-2xl border-l border-gold/40">
+      <div class="p-4 border-b border-gold/30 flex items-center justify-between bg-maroon text-cream">
+        <div>
+          <h3 class="font-serif text-xl font-bold text-gold" id="cartHeaderTitle">Your Basket</h3>
+          <p class="text-[11px] text-cream/75" id="cartHeaderStep">Step 1 of 2 • Review Items</p>
+        </div>
+        <button onclick="closeModal('cartDrawer')" class="text-cream/80 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+
+      <!-- Step 1: Items -->
+      <div id="cartStep1" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+      <!-- Step 2: UPI Checkout -->
+      <div id="cartStep2" class="hidden flex-1 overflow-y-auto p-4 space-y-4">
+        <div class="bg-white rounded-xl p-3.5 border border-gold/30 text-xs space-y-1">
+          <div class="font-bold text-maroon flex justify-between">
+            <span>Delivering To:</span>
+            <button onclick="openProfileModal()" class="text-saffron underline">Edit</button>
+          </div>
+          <div id="checkoutCustomerInfo" class="text-maroon/80"></div>
+        </div>
+
+        <div class="bg-white rounded-xl p-4 border border-gold/40 space-y-3 text-center">
+          <div class="text-xs font-bold uppercase tracking-wider text-maroon">Pay via UPI (GPay / PhonePe / Paytm)</div>
+          <div id="upiQrContainer" class="flex justify-center"></div>
+          <div class="flex items-center justify-center gap-2 bg-cream px-3 py-2 rounded-lg border border-gold/40">
+            <span id="checkoutUpiId" class="text-xs font-mono font-bold text-maroon"></span>
+            <button onclick="copyUpiId()" class="px-2 py-0.5 rounded bg-maroon text-white text-[11px] font-semibold">Copy</button>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <a id="upiGpayLink" href="#" class="py-2 rounded-lg bg-maroon/5 hover:bg-maroon/15 border border-gold/30 text-xs font-bold text-maroon">GPay</a>
+            <a id="upiPhonepeLink" href="#" class="py-2 rounded-lg bg-maroon/5 hover:bg-maroon/15 border border-gold/30 text-xs font-bold text-maroon">PhonePe</a>
+            <a id="upiPaytmLink" href="#" class="py-2 rounded-lg bg-maroon/5 hover:bg-maroon/15 border border-gold/30 text-xs font-bold text-maroon">Paytm</a>
+          </div>
+          <div class="text-left">
+            <label class="block text-[11px] font-bold text-maroon mb-1">Transaction Ref / UTR (optional)</label>
+            <input id="checkoutUtrInput" type="text" placeholder="Enter 12-digit UTR or leave blank to confirm later" class="w-full px-3 py-2 rounded-lg border border-gold/50 text-xs focus:outline-none focus:ring-2 focus:ring-saffron" />
+          </div>
+        </div>
+
+        <button onclick="chatCartOnWhatsApp()" class="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1fb858] text-white text-xs font-semibold transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+          Chat on WhatsApp before Paying
+        </button>
+      </div>
+
+      <!-- Footer Totals -->
+      <div class="p-4 bg-white border-t border-gold/30 space-y-2.5">
+        <div class="text-xs space-y-1">
+          <div class="flex justify-between text-maroon/80"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+          <div class="flex justify-between text-maroon/80"><span>Shipping</span><span id="cartShipping">₹0</span></div>
+          <div class="flex justify-between font-bold text-base text-maroon pt-1 border-t border-gold/20"><span>Total</span><span id="cartTotal">₹0</span></div>
+        </div>
+        <div id="cartStep1Actions" class="flex gap-2">
+          <button onclick="proceedToCheckoutStep2()" class="w-full py-3 rounded-xl bg-saffron hover:bg-saffron-dark text-white font-semibold text-sm shadow-md transition">
+            Proceed to UPI Checkout &rarr;
+          </button>
+        </div>
+        <div id="cartStep2Actions" class="hidden flex gap-2">
+          <button onclick="backToCartStep1()" class="px-4 py-3 rounded-xl bg-maroon/10 text-maroon font-semibold text-sm">&larr;</button>
+          <button onclick="placeOrder()" class="flex-1 py-3 rounded-xl bg-basil hover:opacity-95 text-white font-semibold text-sm shadow-md transition">
+            Place Order Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDER CONFIRMATION MODAL -->
+  <div id="orderConfirmModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-cream rounded-2xl max-w-md w-full p-6 text-center shadow-2xl border-2 border-basil/50 space-y-4">
+      <div class="w-14 h-14 mx-auto rounded-full bg-basil/15 text-basil flex items-center justify-center">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <h3 class="font-serif text-2xl font-bold text-maroon">Order Placed!</h3>
+      <p class="text-sm text-maroon/80">Thank you for ordering from <strong>Swad ke Parkhi</strong>. Your fresh batch will be prepared soon.</p>
+      <div class="bg-white rounded-xl p-3.5 border border-gold/40 text-xs text-left space-y-1">
+        <div>Order ID: <strong id="confirmOrderId" class="text-maroon"></strong></div>
+        <div>Total Amount: <strong id="confirmOrderTotal" class="text-saffron"></strong></div>
+        <div>Status: <span class="text-basil font-bold">Order Received</span></div>
+      </div>
+      <div class="flex flex-col gap-2">
+        <button id="confirmShareWaBtn" class="w-full py-2.5 rounded-xl bg-[#25D366] text-white font-semibold text-sm">Share Order on WhatsApp</button>
+        <button onclick="closeModal('orderConfirmModal'); openTrackOrderModal();" class="w-full py-2.5 rounded-xl bg-maroon text-white font-semibold text-sm">Track My Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRACK ORDER MODAL -->
+  <div id="trackOrderModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-cream rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-gold/50">
+      <div class="p-4 bg-maroon text-cream rounded-t-2xl flex items-center justify-between">
+        <h3 class="font-serif text-xl font-bold text-gold">Track Your Orders</h3>
+        <button onclick="closeModal('trackOrderModal')" class="text-2xl leading-none">&times;</button>
+      </div>
+      <div id="trackOrderContent" class="p-5 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ADMIN LOGIN MODAL -->
+  <div id="adminAuthModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-cream rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-gold/50 space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="font-serif text-xl font-bold text-maroon">Admin Login</h3>
+        <button onclick="closeModal('adminAuthModal')" class="text-2xl leading-none">&times;</button>
+      </div>
+      <p class="text-xs text-maroon/75">Default password: <code class="bg-gold/20 px-1.5 py-0.5 rounded font-bold">swad2026</code></p>
+      <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+        <input id="adminPasswordInput" type="password" required placeholder="Enter Admin Password" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/50 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-saffron" />
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-semibold text-sm">Unlock Admin Panel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL MODAL -->
+  <div id="adminPanelModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-cream rounded-2xl max-w-6xl w-full h-[92vh] flex flex-col shadow-2xl border border-gold/60 overflow-hidden">
+      <div class="p-4 bg-maroon text-cream flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="font-serif text-xl font-bold text-gold">Swad ke Parkhi — Admin Panel</h3>
+          <p class="text-[11px] text-cream/75">Manage orders, products, ingredients, sections, owner bio, and UPI settings.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="resetAllData()" class="px-3 py-1.5 rounded-lg bg-red-700/80 hover:bg-red-700 text-xs font-semibold">Reset Defaults</button>
+          <button onclick="closeModal('adminPanelModal')" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold">Close</button>
+        </div>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="flex overflow-x-auto bg-white border-b border-gold/30 px-4 gap-2 text-xs sm:text-sm font-semibold">
+        <button onclick="switchAdminTab('orders')" id="tabBtn-orders" class="py-3 px-3 border-b-2 border-saffron text-maroon whitespace-nowrap">Orders &amp; Grievances</button>
+        <button onclick="switchAdminTab('products')" id="tabBtn-products" class="py-3 px-3 border-b-2 border-transparent text-maroon/65 hover:text-maroon whitespace-nowrap">Products &amp; Ingredients</button>
+        <button onclick="switchAdminTab('sections')" id="tabBtn-sections" class="py-3 px-3 border-b-2 border-transparent text-maroon/65 hover:text-maroon whitespace-nowrap">Sections</button>
+        <button onclick="switchAdminTab('settings')" id="tabBtn-settings" class="py-3 px-3 border-b-2 border-transparent text-maroon/65 hover:text-maroon whitespace-nowrap">Site, Owner &amp; UPI Settings</button>
+      </div>
+
+      <!-- Admin Tab Bodies -->
+      <div id="adminTabContent" class="flex-1 overflow-y-auto p-4 sm:p-6"></div>
+    </div>
+  </div>
+
+  <!-- FLOATING AI CHATBOT -->
+  <button onclick="toggleChatbot()" class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-maroon hover:bg-maroon-dark text-gold shadow-2xl border-2 border-gold flex items-center justify-center transition transform hover:scale-105" aria-label="AI Help Chat">
+    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+  </button>
+
+  <div id="chatbotWindow" class="fixed bottom-22 right-4 sm:right-5 z-40 hidden w-[92vw] max-w-sm bg-cream rounded-2xl shadow-2xl border-2 border-gold/60 flex flex-col overflow-hidden" style="bottom: 84px; height: 430px;">
+    <div class="bg-maroon text-cream px-4 py-3 flex items-center justify-between">
+      <div>
+        <div class="font-serif font-bold text-gold text-sm">Swad AI Assistant</div>
+        <div class="text-[10px] text-cream/80">Orders • Ingredients • Freshness • Grievances</div>
+      </div>
+      <button onclick="toggleChatbot()" class="text-xl leading-none text-cream/80 hover:text-white">&times;</button>
+    </div>
+    <div id="chatMessages" class="flex-1 p-3 overflow-y-auto space-y-2.5 text-xs"></div>
+    <div class="px-2.5 py-1.5 bg-white border-t border-gold/20 flex gap-1.5 overflow-x-auto text-[11px]">
+      <button onclick="sendQuickChat('Track my order')" class="px-2.5 py-1 rounded-full bg-cream border border-gold/40 text-maroon whitespace-nowrap">Track Order</button>
+      <button onclick="sendQuickChat('Preservatives?')" class="px-2.5 py-1 rounded-full bg-cream border border-gold/40 text-maroon whitespace-nowrap">Freshness</button>
+      <button onclick="sendQuickChat('Delivery time')" class="px-2.5 py-1 rounded-full bg-cream border border-gold/40 text-maroon whitespace-nowrap">Delivery</button>
+      <button onclick="sendQuickChat('Log a grievance')" class="px-2.5 py-1 rounded-full bg-cream border border-gold/40 text-maroon whitespace-nowrap">Grievance</button>
+    </div>
+    <form onsubmit="handleChatSubmit(event)" class="p-2.5 bg-white border-t border-gold/30 flex gap-2">
+      <input id="chatInput" type="text" placeholder="Ask about orders, shelf life..." class="flex-1 px-3 py-2 rounded-xl border border-gold/50 text-xs focus:outline-none focus:ring-2 focus:ring-saffron" />
+      <button type="submit" class="px-3.5 py-2 rounded-xl bg-saffron text-white text-xs font-bold">Send</button>
+    </form>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. DEFAULT STATE & PERSISTENCE (localStorage)
+    // =========================================================
+    const STORAGE_KEY = 'swad_ke_parkhi_v1';
+
+    const DEFAULT_DATA = {
+      settings: {
+        brandName: 'Swad ke Parkhi',
+        location: 'Dhar, Madhya Pradesh',
+        announcement: 'Handmade in small batches in Dhar, MP • Zero preservatives • Free delivery on orders above ₹799',
+        heroBadge: 'Small-Batch • No Preservatives • Homemade in Dhar, MP',
+        heroHeadline: 'Warm Winter Laddoos & Authentic Everyday Snacks',
+        heroSubheadline: 'Crafted in small home batches using pure desi ghee, jaggery, and hand-roasted spices in Dhar, Madhya Pradesh. Zero preservatives, delivered fresh to your doorstep.',
+        shippingFee: 60,
+        freeShippingThreshold: 799,
+        ownerBio: 'Started in our family kitchen in Dhar, Madhya Pradesh, Swad ke Parkhi brings you authentic Malwa-style winter laddoos and everyday namkeen made just like grandmother used to—slow-roasted, in small batches, with zero preservatives.',
+        ownerPhoto: 'https://placehold.co/240x240/6B1D1D/FFF8F0?text=Swad+ke+Parkhi',
+        ownerEmail: 'swadkeparkhi@gmail.com',
+        grievanceNumber: '+91-9893158819',
+        owner1Name: 'Owner 1',
+        owner1Phone: '+91-9893158819',
+        owner1Wa: '919893158819',
+        owner2Name: 'Owner 2',
+        owner2Phone: '+91-7489690300',
+        owner2Wa: '917489690300',
+        instagramHandle: '@swad_ke_parkhi',
+        instagramUrl: 'https://www.instagram.com/swad_ke_parkhi/',
+        upiId: 'swadkeparkhi@okicici',
+        upiQrImage: '',
+        adminPassword: 'swad2026'
+      },
+      sections: [
+        { id: 'winter-laddoos', name: 'Winter Laddoos' },
+        { id: 'everyday-snacks', name: 'Everyday Namkeen & Snacks' },
+        { id: 'gift-hampers', name: 'Gift Hampers' }
+      ],
+      products: [
+        {
+          id: 'p1',
+          sectionId: 'winter-laddoos',
+          name: 'Shuddh Gond Laddoo',
+          desc: 'Traditional winter warmth packed with edible gum, pure desi ghee, almonds, and jaggery.',
+          ingredients: 'Wheat flour, Pure cow desi ghee, Edible gum (Gond), Organic jaggery (Gud), Almonds, Cashews, Melon seeds, Dry ginger powder, Cardamom.',
+          shelfLifeDays: 45,
+          storage: 'Store in a cool, dry airtight steel or glass container away from moisture.',
+          prices: { '250g': 240, '500g': 460, '1kg': 890 },
+          inStock: true,
+          image: 'https://placehold.co/500x360/6B1D1D/FFF8F0?text=Gond+Laddoo'
+        },
+        {
+          id: 'p2',
+          sectionId: 'winter-laddoos',
+          name: 'Methi Laddoo (Low Bitter)',
+          desc: 'Carefully soaked and roasted fenugreek seeds blended with gud and dry fruits for joint care.',
+          ingredients: 'Roasted methi dana, Whole wheat flour, Desi ghee, Organic jaggery, Black pepper, Dry ginger, Almonds, Pistachios.',
+          shelfLifeDays: 40,
+          storage: 'Keep in an airtight jar at room temperature. Always use a dry spoon.',
+          prices: { '250g': 220, '500g': 420, '1kg': 810 },
+          inStock: true,
+          image: 'https://placehold.co/500x360/8A3B12/FFF8F0?text=Methi+Laddoo'
+        },
+        {
+          id: 'p3',
+          sectionId: 'winter-laddoos',
+          name: 'Til-Gud Laddoo',
+          desc: 'Classic Makar Sankranti white sesame and soft jaggery laddoos with roasted peanuts.',
+          ingredients: 'White sesame seeds (Til), Soft jaggery, Roasted peanuts, Desi ghee, Green cardamom.',
+          shelfLifeDays: 60,
+          storage: 'Store in a tightly sealed container to retain crispness.',
+          prices: { '250g': 160, '500g': 300, '1kg': 580 },
+          inStock: true,
+          image: 'https://placehold.co/500x360/D49A3A/2D1810?text=Til-Gud+Laddoo'
+        },
+        {
+          id: 'p4',
+          sectionId: 'winter-laddoos',
+          name: 'Dry Fruit Besan Laddoo',
+          desc: 'Slow-roasted coarse besan with crunchy almonds, cashews, and aromatic cardamom.',
+          ingredients: 'Coarse chana besan, Desi ghee, Bura sugar, Almonds, Cashews, Cardamom powder.',
+          shelfLifeDays: 45,
+          storage: 'Keep away from direct sunlight in an airtight container.',
+          prices: { '250g': 210, '500g': 400, '1kg': 780 },
+          inStock: true,
+          image: 'https://placehold.co/500x360/C67D1A/FFF8F0?text=Besan+Laddoo'
+        },
+        {
+          id: 'p5',
+          sectionId: 'everyday-snacks',
+          name: 'Homemade Masala Sev',
+          desc: 'Crispy Malwa-style chickpea flour sev spiced with fresh cloves, black pepper, and ajwain.',
+          ingredients: 'Besan, Cold-pressed groundnut oil, Clove powder, Black pepper, Carom seeds (Ajwain), Hing, Rock salt.',
+          shelfLifeDays: 30,
+          storage: 'Seal pouch/jar immediately after opening to keep crunchy.',
+          prices: { '250g': 110, '500g': 210, '1kg': 400 },
+          inStock: true,
+          image: 'https://placehold.co/500x360/D95D24/FFF8F0?text=Masala+Sev'
+        },
+        {
+          id: 'p6',
+          sectionId: 'everyday-snacks',
+          name: 'Crispy Bhajani Chakli',
+          desc: 'Hand-pressed spiral chaklis made from multi-grain flour and white sesame seeds.',
+          ingredients: 'Rice flour, Urad dal, Chana dal, White sesame, Red chilli, Turmeric, Ajwain, Groundnut oil.',
+          shelfLifeDays: 30,
+          storage: 'Store in an airtight box in a cool, dry place.',
+          prices: { '250g': 130, '500g': 250, '1kg': 480 },
+          inStock: true,
+          image: 'https://placehold.co/500x360/9A4217/FFF8F0?text=Crispy+Chakli'
+        },
+        {
+          id: 'p7',
+          sectionId: 'everyday-snacks',
+          name: 'Ajwain Masala Mathri',
+          desc: 'Flaky, golden tea-time mathri infused with carom seeds and black pepper.',
+          ingredients: 'Whole wheat flour, Sooji, Ajwain, Crushed black pepper, Kasuri methi, Salt, Groundnut oil.',
+          shelfLifeDays: 35,
+          storage: 'Keep in an airtight container; ideal with hot chai.',
+          prices: { '250g': 120, '500g': 230, '1kg': 440 },
+          inStock: true,
+          image: 'https://placehold.co/500x360/B87333/FFF8F0?text=Masala+Mathri'
+        },
+        {
+          id: 'p8',
+          sectionId: 'gift-hampers',
+          name: 'Winter Warmth Gift Box',
+          desc: 'Assorted festive box with Gond Laddoo, Til-Gud Laddoo & Masala Sev — perfect for gifting.',
+          ingredients: 'Includes 250g Gond Laddoo, 250g Til-Gud Laddoo, 250g Masala Sev (all preservative-free).',
+          shelfLifeDays: 30,
+          storage: 'Store items separately in airtight containers after opening.',
+          prices: { '250g': 520, '500g': 950, '1kg': 1790 },
+          inStock: true,
+          image: 'https://placehold.co/500x360/2E6F40/FFF8F0?text=Gift+Hamper'
+        }
+      ],
+      orders: [],
+      grievances: [],
+      user: null
+    };
+
+    let state = loadState();
+    let activeCategory = 'all';
+    let cart = [];
+    let currentPinInfo = null;
+    let activeAdminTab = 'orders';
+    let editingProductId = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_DATA)),
+          ...parsed,
+          settings: { ...DEFAULT_DATA.settings, ...(parsed.settings || {}) }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Storage almost full! Try smaller images.');
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    // =========================================================
+    // 2. RENDER BRAND, CONTACT, CATEGORIES & PRODUCTS
+    // =========================================================
+    function renderSiteSettings() {
+      const s = state.settings;
+      document.getElementById('announcementText').textContent = s.announcement;
+      document.getElementById('brandNameHeader').textContent = s.brandName;
+      document.getElementById('brandLocationHeader').textContent = s.location;
+      document.getElementById('heroBadgeText').textContent = s.heroBadge;
+      document.getElementById('heroHeadline').textContent = s.heroHeadline;
+      document.getElementById('heroSubheadline').textContent = s.heroSubheadline;
+      document.getElementById('ownerPhotoDisplay').src = s.ownerPhoto || DEFAULT_DATA.settings.ownerPhoto;
+      document.getElementById('ownerBioDisplay').textContent = s.ownerBio;
+      document.getElementById('ownerEmailDisplay').textContent = s.ownerEmail;
+      document.getElementById('ownerGrievanceDisplay').textContent = s.grievanceNumber;
+      document.getElementById('instagramHandleDisplay').textContent = s.instagramHandle;
+      document.getElementById('instagramLinkCard').href = s.instagramUrl;
+      document.getElementById('footerBrandName').textContent = s.brandName;
+      document.getElementById('footerLocation').textContent = s.location;
+      document.getElementById('footerInstagramLink').href = s.instagramUrl;
+      document.getElementById('footerInstagramHandle').textContent = s.instagramHandle;
+
+      const phoneSvg = `<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>`;
+      const waSvg = `<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>`;
+
+      const owners = [
+        { name: s.owner1Name, phone: s.owner1Phone, wa: s.owner1Wa },
+        { name: s.owner2Name, phone: s.owner2Phone, wa: s.owner2Wa }
+      ];
+
+      document.getElementById('ownerContactsContainer').innerHTML = owners.map(o => `
+        <div class="bg-white/10 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="text-[11px] text-gold font-semibold uppercase">${o.name}</div>
+            <div class="text-sm font-bold text-white">${o.phone}</div>
+          </div>
+          <div class="flex gap-2">
+            <a href="tel:+${o.phone.replace(/\D/g, '')}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cream text-maroon text-xs font-bold hover:bg-gold transition">${phoneSvg} Call</a>
+            <a href="https://wa.me/${o.wa.replace(/\D/g, '')}?text=${encodeURIComponent('Hi Swad ke Parkhi! I would like to enquire about your homemade laddoos & snacks.')}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#25D366] text-white text-xs font-bold hover:bg-[#1fb858] transition">${waSvg} WhatsApp</a>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('footerContactsContainer').innerHTML = owners.map(o => `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-semibold text-cream">${o.phone}</span>
+          <a href="tel:+${o.phone.replace(/\D/g, '')}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/15 hover:bg-gold hover:text-maroon transition">${phoneSvg} Call</a>
+          <a href="https://wa.me/${o.wa.replace(/\D/g, '')}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#25D366] text-white hover:bg-[#1fb858] transition">${waSvg} WhatsApp</a>
+        </div>
+      `).join('');
+
+      // User button state
+      document.getElementById('userBtnLabel').textContent = state.user ? state.user.name.split(' ')[0] : 'Sign In';
+    }
+
+    function renderCategoryTabs() {
+      const container = document.getElementById('categoryTabs');
+      const tabs = [{ id: 'all', name: 'All Items' }, ...state.sections];
+      container.innerHTML = tabs.map(t => `
+        <button onclick="activeCategory='${t.id}'; renderCategoryTabs(); renderProducts();"
+          class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition border ${
+            activeCategory === t.id
+              ? 'bg-maroon text-cream border-maroon shadow-md'
+              : 'bg-white text-maroon border-gold/40 hover:border-saffron'
+          }">${t.name}</button>
+      `).join('');
+    }
+
+    function renderProducts() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const grid = document.getElementById('productGrid');
+      const filtered = state.products.filter(p => {
+        const matchCat = activeCategory === 'all' || p.sectionId === activeCategory;
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.ingredients.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-maroon/60 text-sm">No items found matching your filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const defaultW = '500g';
+        return `
+        <article class="bg-white rounded-2xl border border-gold/30 shadow-sm hover:shadow-xl transition flex flex-col overflow-hidden">
+          <div class="relative h-48 overflow-hidden bg-cream">
+            <img src="${p.image}" alt="${p.name}" onerror="this.src='https://placehold.co/500x360/6B1D1D/FFF8F0?text=Swad+ke+Parkhi'" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-basil text-white text-[10px] font-bold shadow">Fresh • ${p.shelfLifeDays} Days</span>
+            ${!p.inStock ? `<div class="absolute inset-0 bg-black/50 flex items-center justify-center"><span class="px-3 py-1 bg-white text-maroon font-bold text-xs rounded-full">Out of Stock</span></div>` : ''}
+          </div>
+          <div class="p-4 flex-1 flex flex-col gap-2.5">
+            <div>
+              <h3 class="font-serif text-lg font-bold text-maroon leading-snug">${p.name}</h3>
+              <p class="text-xs text-maroon/70 line-clamp-2 mt-1">${p.desc}</p>
+            </div>
+            <div class="mt-auto space-y-2.5 pt-2">
+              <div class="flex items-center justify-between gap-2">
+                <select id="weight-${p.id}" onchange="updateCardPrice('${p.id}')" class="px-2.5 py-1.5 rounded-lg border border-gold/50 bg-cream text-xs font-semibold text-maroon focus:outline-none">
+                  <option value="250g">250g</option>
+                  <option value="500g" selected>500g</option>
+                  <option value="1kg">1kg</option>
+                </select>
+                <div id="price-${p.id}" class="font-serif text-xl font-bold text-saffron">₹${p.prices[defaultW]}</div>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="openProductModal('${p.id}')" class="px-3 py-2 rounded-xl bg-maroon/5 hover:bg-maroon/15 text-maroon text-xs font-semibold transition">Details</button>
+                <button ${!p.inStock ? 'disabled' : ''} onclick="addToCart('${p.id}')" class="flex-1 py-2 rounded-xl bg-saffron hover:bg-saffron-dark disabled:opacity-50 text-white text-xs font-bold shadow-sm transition">
+                  ${p.inStock ? 'Add to Cart' : 'Unavailable'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    function updateCardPrice(pid) {
+      const p = state.products.find(x => x.id === pid);
+      const w = document.getElementById(`weight-${pid}`).value;
+      document.getElementById(`price-${pid}`).textContent = `₹${p.prices[w]}`;
+    }
+
+    function openProductModal(pid) {
+      const p = state.products.find(x => x.id === pid);
+      if (!p) return;
+      const sec = state.sections.find(s => s.id === p.sectionId);
+      document.getElementById('modalProductImg').src = p.image;
+      document.getElementById('modalProductCategory').textContent = sec ? sec.name : 'Homemade';
+      document.getElementById('modalProductName').textContent = p.name;
+      document.getElementById('modalProductDesc').textContent = p.desc;
+      document.getElementById('modalProductIngredients').textContent = p.ingredients;
+      document.getElementById('modalProductShelfLife').textContent = `Stays fresh for ${p.shelfLifeDays} days (zero preservatives).`;
+      document.getElementById('modalProductStorage').textContent = p.storage;
+      document.getElementById('modalWhatsAppBtn').onclick = () => {
+        const msg = `Hi Swad ke Parkhi! I want to confirm the freshness & availability of "${p.name}".`;
+        window.open(`https://wa.me/${state.settings.owner1Wa.replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`, '_blank');
+      };
+      document.getElementById('productModal').classList.remove('hidden');
+    }
+
+    // =========================================================
+    // 3. PIN CODE DELIVERY CHECKER
+    // =========================================================
+    function checkPinCode() {
+      const pin = (document.getElementById('pinInput').value || '').trim();
+      const out = document.getElementById('pinResult');
+      if (!/^\d{6}$/.test(pin)) {
+        out.innerHTML = `<span class="text-red-600 font-semibold">Please enter a valid 6-digit Indian PIN code.</span>`;
+        return;
+      }
+      let timeline = '4–5 business days';
+      let area = 'Rest of India';
+      if (pin === '454001' || pin.startsWith('454')) {
+        timeline = 'Same day / Next day';
+        area = 'Dhar Local';
+      } else if (/^4[5-8]/.test(pin)) {
+        timeline = '2–3 business days';
+        area = 'Madhya Pradesh';
+      }
+      const fee = state.settings.shippingFee;
+      const thresh = state.settings.freeShippingThreshold;
+      currentPinInfo = { pin, area, timeline };
+      out.innerHTML = `<span class="text-basil font-bold">✓ ${area} (${pin}):</span> Est. delivery <strong>${timeline}</strong> • Shipping ₹${fee} (Free above ₹${thresh})`;
+      updateCartTotals();
+    }
+
+    // =========================================================
+    // 4. USER PROFILE & MANDATORY SIGN-IN
+    // =========================================================
+    function openProfileModal() {
+      if (state.user) {
+        document.getElementById('profName').value = state.user.name;
+        document.getElementById('profPhone').value = state.user.phone;
+        document.getElementById('profAddress').value = state.user.address;
+        document.getElementById('signOutBtn').classList.remove('hidden');
+      } else {
+        document.getElementById('profName').value = '';
+        document.getElementById('profPhone').value = '';
+        document.getElementById('profAddress').value = '';
+        document.getElementById('signOutBtn').classList.add('hidden');
+      }
+      document.getElementById('profileModal').classList.remove('hidden');
+    }
+
+    function saveUserProfile(e) {
+      e.preventDefault();
+      state.user = {
+        name: document.getElementById('profName').value.trim(),
+        phone: document.getElementById('profPhone').value.trim(),
+        address: document.getElementById('profAddress').value.trim()
+      };
+      saveState();
+      renderSiteSettings();
+      closeModal('profileModal');
+      showToast(`Welcome, ${state.user.name}!`);
+    }
+
+    function signOutUser() {
+      state.user = null;
+      saveState();
+      renderSiteSettings();
+      closeModal('profileModal');
+      showToast('Signed out successfully.');
+    }
+
+    // =========================================================
+    // 5. CART & 2-STEP UPI CHECKOUT
+    // =========================================================
+    function addToCart(pid) {
+      const p = state.products.find(x => x.id === pid);
+      if (!p) return;
+      const w = document.getElementById(`weight-${pid}`).value;
+      const price = p.prices[w];
+      const existing = cart.find(i => i.productId === pid && i.weight === w);
+      if (existing) existing.qty += 1;
+      else cart.push({ productId: pid, name: p.name, weight: w, price, qty: 1, image: p.image });
+      updateCartBadge();
+      showToast(`Added ${p.name} (${w}) to cart!`);
+    }
+
+    function updateCartBadge() {
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('cartBadge').textContent = count;
+    }
+
+    function openCartDrawer() {
+      backToCartStep1();
+      renderCartItems();
+      document.getElementById('cartDrawer').classList.remove('hidden');
+    }
+
+    function renderCartItems() {
+      const c = document.getElementById('cartStep1');
+      if (cart.length === 0) {
+        c.innerHTML = `<div class="text-center py-16 text-maroon/60 text-sm">Your basket is empty.<br><button onclick="closeModal('cartDrawer')" class="mt-3 text-saffron font-bold underline">Browse homemade treats</button></div>`;
+      } else {
+        c.innerHTML = cart.map((item, idx) => `
+          <div class="bg-white rounded-xl p-3 border border-gold/30 flex gap-3 items-center">
+            <img src="${item.image}" class="w-16 h-16 rounded-lg object-cover shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="font-bold text-sm text-maroon truncate">${item.name}</div>
+              <div class="text-xs text-maroon/65">${item.weight} • ₹${item.price}</div>
+              <div class="flex items-center gap-2 mt-1.5">
+                <button onclick="changeCartQty(${idx}, -1)" class="w-6 h-6 rounded bg-cream border border-gold/40 text-xs font-bold">-</button>
+                <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                <button onclick="changeCartQty(${idx}, 1)" class="w-6 h-6 rounded bg-cream border border-gold/40 text-xs font-bold">+</button>
+              </div>
+            </div>
+            <div class="text-sm font-bold text-saffron">₹${item.price * item.qty}</div>
+          </div>
+        `).join('');
+      }
+      updateCartTotals();
+    }
+
+    function changeCartQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartBadge();
+      renderCartItems();
+    }
+
+    function getCartSummary() {
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const shipping = subtotal === 0 ? 0 : (subtotal >= state.settings.freeShippingThreshold ? 0 : Number(state.settings.shippingFee));
+      return { subtotal, shipping, total: subtotal + shipping };
+    }
+
+    function updateCartTotals() {
+      const { subtotal, shipping, total } = getCartSummary();
+      document.getElementById('cartSubtotal').textContent = `₹${subtotal}`;
+      document.getElementById('cartShipping').textContent = shipping === 0 && subtotal > 0 ? 'FREE' : `₹${shipping}`;
+      document.getElementById('cartTotal').textContent = `₹${total}`;
+    }
+
+    function proceedToCheckoutStep2() {
+      if (cart.length === 0) {
+        showToast('Your cart is empty!');
+        return;
+      }
+      if (!state.user || !state.user.name || !state.user.phone || !state.user.address) {
+        showToast('Please sign in with Name, Mobile & Address first.');
+        openProfileModal();
+        return;
+      }
+      const { total } = getCartSummary();
+      document.getElementById('checkoutCustomerInfo').innerHTML = `
+        <div><strong>${state.user.name}</strong> • ${state.user.phone}</div>
+        <div class="mt-0.5">${state.user.address}</div>
+      `;
+      const upiId = state.settings.upiId;
+      document.getElementById('checkoutUpiId').textContent = upiId;
+      const upiUri = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(state.settings.brandName)}&am=${total}&cu=INR`;
+      document.getElementById('upiGpayLink').href = upiUri;
+      document.getElementById('upiPhonepeLink').href = upiUri;
+      document.getElementById('upiPaytmLink').href = upiUri;
+
+      const qrBox = document.getElementById('upiQrContainer');
+      if (state.settings.upiQrImage) {
+        qrBox.innerHTML = `<img src="${state.settings.upiQrImage}" alt="UPI QR" class="w-40 h-40 object-contain rounded-xl border border-gold/40 p-1 bg-white" />`;
+      } else {
+        qrBox.innerHTML = `
+          <div class="w-40 h-40 rounded-xl border-2 border-dashed border-gold bg-cream flex flex-col items-center justify-center p-3 text-[10px] text-maroon/75">
+            <svg class="w-14 h-14 text-maroon mb-1" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm13-2h3v2h-3v-2zm-3 0h2v3h-2v-3zm3 3h3v3h-3v-3zm-3 2h2v3h-2v-3zm5 1h1v2h-1v-2z"/></svg>
+            <span class="font-bold text-maroon">UPI Scan &amp; Pay</span>
+            <span>Admin can upload QR in Settings</span>
+          </div>`;
+      }
+
+      document.getElementById('cartStep1').classList.add('hidden');
+      document.getElementById('cartStep2').classList.remove('hidden');
+      document.getElementById('cartStep1Actions').classList.add('hidden');
+      document.getElementById('cartStep2Actions').classList.remove('hidden');
+      document.getElementById('cartHeaderTitle').textContent = 'UPI Payment';
+      document.getElementById('cartHeaderStep').textContent = 'Step 2 of 2 • Fast Checkout';
+    }
+
+    function backToCartStep1() {
+      document.getElementById('cartStep1').classList.remove('hidden');
+      document.getElementById('cartStep2').classList.add('hidden');
+      document.getElementById('cartStep1Actions').classList.remove('hidden');
+      document.getElementById('cartStep2Actions').classList.add('hidden');
+      document.getElementById('cartHeaderTitle').textContent = 'Your Basket';
+      document.getElementById('cartHeaderStep').textContent = 'Step 1 of 2 • Review Items';
+    }
+
+    function copyUpiId() {
+      const text = state.settings.upiId;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast('UPI ID copied to clipboard!');
+    }
+
+    function chatCartOnWhatsApp() {
+      const { total } = getCartSummary();
+      const lines = cart.map(i => `• ${i.name} (${i.weight}) x${i.qty} = ₹${i.price * i.qty}`).join('\n');
+      const msg = `Hi Swad ke Parkhi! I'd like to confirm freshness/delivery before paying:\n${lines}\nTotal: ₹${total}`;
+      window.open(`https://wa.me/${state.settings.owner1Wa.replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function openWhatsAppGeneral() {
+      window.open(`https://wa.me/${state.settings.owner1Wa.replace(/\D/g, '')}?text=${encodeURIComponent('Hi Swad ke Parkhi! I have a question about your homemade laddoos and snacks.')}`, '_blank');
+    }
+
+    function placeOrder() {
+      const { subtotal, shipping, total } = getCartSummary();
+      const utr = (document.getElementById('checkoutUtrInput').value || '').trim();
+      const orderId = 'SKP-' + String(Math.floor(100000 + Math.random() * 900000));
+      const newOrder = {
+        id: orderId,
+        createdAt: new Date().toLocaleString('en-IN'),
+        customer: { ...state.user },
+        items: cart.map(i => ({ ...i })),
+        subtotal,
+        shipping,
+        total,
+        utr: utr || 'Pending Verification',
+        status: 'Order Received',
+        estDate: '',
+        estTime: '',
+        courier: '',
+        trackingId: ''
+      };
+      state.orders.unshift(newOrder);
+      saveState();
+      cart = [];
+      updateCartBadge();
+      closeModal('cartDrawer');
+
+      document.getElementById('confirmOrderId').textContent = orderId;
+      document.getElementById('confirmOrderTotal').textContent = `₹${total}`;
+      document.getElementById('confirmShareWaBtn').onclick = () => {
+        const msg = `Hi Swad ke Parkhi! I just placed order ${orderId} for ₹${total}. Name: ${newOrder.customer.name}, Mobile: ${newOrder.customer.phone}. UTR: ${newOrder.utr}`;
+        window.open(`https://wa.me/${state.settings.owner1Wa.replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`, '_blank');
+      };
+      document.getElementById('orderConfirmModal').classList.remove('hidden');
+    }
+
+    // =========================================================
+    // 6. ORDER TRACKING MODAL
+    // =========================================================
+    function openTrackOrderModal() {
+      const box = document.getElementById('trackOrderContent');
+      const userOrders = state.user
+        ? state.orders.filter(o => o.customer.phone === state.user.phone)
+        : state.orders.slice(0, 5);
+
+      if (userOrders.length === 0) {
+        box.innerHTML = `<div class="text-center py-10 text-sm text-maroon/65">No orders found yet. Place your first fresh batch order!</div>`;
+      } else {
+        box.innerHTML = userOrders.map(o => `
+          <div class="bg-white rounded-xl p-4 border border-gold/40 space-y-2 text-xs sm:text-sm">
+            <div class="flex flex-wrap justify-between gap-2 border-b border-gold/20 pb-2">
+              <div><strong class="text-maroon">${o.id}</strong> <span class="text-maroon/60 text-xs">(${o.createdAt})</span></div>
+              <span class="px-2.5 py-0.5 rounded-full bg-basil/15 text-basil font-bold text-xs">${o.status}</span>
+            </div>
+            <div class="text-xs text-maroon/80">${o.items.map(i => `${i.name} (${i.weight}) x${i.qty}`).join(', ')}</div>
+            <div class="flex justify-between font-bold text-maroon"><span>Total: ₹${o.total}</span><span class="text-xs font-normal text-maroon/70">UTR: ${o.utr}</span></div>
+            <div class="bg-cream rounded-lg p-2.5 text-xs grid sm:grid-cols-2 gap-1.5 border border-gold/25">
+              <div><strong>Est. Delivery:</strong> ${o.estDate || 'To be updated'} ${o.estTime || ''}</div>
+              <div><strong>Courier:</strong> ${o.courier || 'To be assigned'}</div>
+              <div class="sm:col-span-2"><strong>Tracking ID:</strong> ${o.trackingId || 'Will be updated after dispatch'}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+      document.getElementById('trackOrderModal').classList.remove('hidden');
+    }
+
+    // =========================================================
+    // 7. FLOATING AI ORDER & GRIEVANCE CHATBOT
+    // =========================================================
+    let chatInitialized = false;
+    let awaitingGrievance = false;
+
+    function toggleChatbot() {
+      const win = document.getElementById('chatbotWindow');
+      win.classList.toggle('hidden');
+      if (!chatInitialized) {
+        chatInitialized = true;
+        addChatMsg('bot', `Namaste! Welcome to <strong>${state.settings.brandName}</strong>. I can help you track your order, check ingredients/shelf life, delivery timelines, UPI payments, or log a grievance.`);
+      }
+    }
+
+    function addChatMsg(sender, html) {
+      const box = document.getElementById('chatMessages');
+      const div = document.createElement('div');
+      div.className = sender === 'user'
+        ? 'ml-auto max-w-[85%] bg-saffron text-white px-3 py-2 rounded-2xl rounded-br-sm'
+        : 'mr-auto max-w-[90%] bg-white border border-gold/30 text-maroon px-3 py-2 rounded-2xl rounded-bl-sm';
+      div.innerHTML = html;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function sendQuickChat(text) {
+      document.getElementById('chatInput').value = text;
+      handleChatSubmit({ preventDefault: () => {} });
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const msg = (input.value || '').trim();
+      if (!msg) return;
+      input.value = '';
+      addChatMsg('user', msg);
+      const q = msg.toLowerCase();
+
+      setTimeout(() => {
+        if (awaitingGrievance) {
+          awaitingGrievance = false;
+          state.grievances.unshift({
+            id: 'GRV-' + Math.floor(1000 + Math.random() * 9000),
+            time: new Date().toLocaleString('en-IN'),
+            customer: state.user ? `${state.user.name} (${state.user.phone})` : 'Guest User',
+            message: msg,
+            resolved: false
+          });
+          saveState();
+          addChatMsg('bot', `Your grievance has been logged for our team! For urgent help, call/WhatsApp our Grievance Redressal Number: <strong>${state.settings.grievanceNumber}</strong>.`);
+          return;
+        }
+
+        if (q.includes('grievance') || q.includes('complaint') || q.includes('issue') || q.includes('problem')) {
+          awaitingGrievance = true;
+          addChatMsg('bot', `I'm sorry for any inconvenience. Please type your issue/grievance below and I will log it directly for the Admin right away.`);
+          return;
+        }
+
+        if (q.includes('track') || q.includes('order') || q.includes('skp-')) {
+          const idMatch = msg.toUpperCase().match(/SKP-\d{6}/);
+          let found = idMatch ? state.orders.find(o => o.id === idMatch[0]) : (state.user ? state.orders.find(o => o.customer.phone === state.user.phone) : state.orders[0]);
+          if (found) {
+            addChatMsg('bot', `Order <strong>${found.id}</strong><br>Status: <strong>${found.status}</strong><br>Est. Delivery: ${found.estDate || 'Updating soon'} ${found.estTime || ''}<br>Courier: ${found.courier || 'Pending'}<br>Tracking ID: ${found.trackingId || 'Pending'}`);
+          } else {
+            addChatMsg('bot', `I couldn't find an order yet. You can share your Order ID (e.g. SKP-123456) or place an order from our shop!`);
+          }
+          return;
+        }
+
+        if (q.includes('preservative') || q.includes('fresh') || q.includes('batch')) {
+          addChatMsg('bot', `All our laddoos and snacks are <strong>handmade in small batches in Dhar, MP with ZERO preservatives</strong>. Click "Details" on any product to see exact shelf life days & storage tips!`);
+          return;
+        }
+
+        if (q.includes('delivery') || q.includes('pin') || q.includes('shipping')) {
+          addChatMsg('bot', `Dhar (454001): Same/Next day • MP: 2–3 days • Rest of India: 4–5 days.<br>Shipping is ₹${state.settings.shippingFee} (<strong>Free above ₹${state.settings.freeShippingThreshold}</strong>).`);
+          return;
+        }
+
+        if (q.includes('upi') || q.includes('pay') || q.includes('gpay') || q.includes('phonepe')) {
+          addChatMsg('bot', `We accept GPay, PhonePe & Paytm! Our UPI ID is <strong>${state.settings.upiId}</strong>.`);
+          return;
+        }
+
+        const matchedProduct = state.products.find(p => q.includes(p.name.toLowerCase().split(' ')[0]));
+        if (matchedProduct) {
+          addChatMsg('bot', `<strong>${matchedProduct.name}</strong> stays fresh for <strong>${matchedProduct.shelfLifeDays} days</strong>.<br>Ingredients: ${matchedProduct.ingredients}<br>Storage: ${matchedProduct.storage}`);
+          return;
+        }
+
+        addChatMsg('bot', `Thanks for reaching out! You can ask me to <em>track your order</em>, check <em>shelf life & ingredients</em>, <em>delivery timelines</em>, or <em>log a grievance</em>.`);
+      }, 300);
+    }
+
+    // =========================================================
+    // 8. ADMIN PANEL (Orders, Products, Sections, Settings)
+    // =========================================================
+    function openAdminAuth() {
+      document.getElementById('adminPasswordInput').value = '';
+      document.getElementById('adminAuthModal').classList.remove('hidden');
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const val = document.getElementById('adminPasswordInput').value;
+      if (val === state.settings.adminPassword) {
+        closeModal('adminAuthModal');
+        document.getElementById('adminPanelModal').classList.remove('hidden');
+        switchAdminTab('orders');
+      } else {
+        showToast('Incorrect password! Default is swad2026');
+      }
+    }
+
+    function switchAdminTab(tab) {
+      activeAdminTab = tab;
+      ['orders', 'products', 'sections', 'settings'].forEach(t => {
+        const btn = document.getElementById(`tabBtn-${t}`);
+        if (t === tab) {
+          btn.classList.add('border-saffron', 'text-maroon');
+          btn.classList.remove('border-transparent', 'text-maroon/65');
+        } else {
+          btn.classList.remove('border-saffron', 'text-maroon');
+          btn.classList.add('border-transparent', 'text-maroon/65');
+        }
+      });
+      renderAdminContent();
+    }
+
+    function renderAdminContent() {
+      const box = document.getElementById('adminTabContent');
+      if (activeAdminTab === 'orders') {
+        box.innerHTML = `
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+            <h4 class="font-serif text-lg font-bold text-maroon">Customer Orders (${state.orders.length})</h4>
+            <button onclick="exportOrdersCsv()" class="px-3.5 py-2 rounded-lg bg-basil text-white text-xs font-semibold">Export CSV</button>
+          </div>
+          ${state.orders.length === 0 ? `<div class="p-6 bg-white rounded-xl border border-gold/30 text-sm text-maroon/60 mb-6">No orders received yet.</div>` :
+            `<div class="space-y-4 mb-8">
+              ${state.orders.map((o, idx) => `
+                <div class="bg-white rounded-xl p-4 border border-gold/40 space-y-3 text-xs">
+                  <div class="flex flex-wrap justify-between gap-2 border-b border-gold/20 pb-2">
+                    <div><strong class="text-sm text-maroon">${o.id}</strong> • ${o.createdAt}</div>
+                    <div class="font-bold text-saffron text-sm">₹${o.total} (UTR: ${o.utr})</div>
+                  </div>
+                  <div class="grid md:grid-cols-2 gap-2 text-maroon/85">
+                    <div><strong>Customer:</strong> ${o.customer.name} (${o.customer.phone})</div>
+                    <div><strong>Address:</strong> ${o.customer.address}</div>
+                    <div class="md:col-span-2"><strong>Items:</strong> ${o.items.map(i => `${i.name} (${i.weight}) x${i.qty}`).join(', ')}</div>
+                  </div>
+                  <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-2 border-t border-gold/20">
+                    <select id="ord-status-${idx}" class="px-2 py-1.5 rounded border border-gold/50 bg-cream">
+                      ${['Order Received', 'Preparing Fresh Batch', 'Packed', 'Dispatched', 'Delivered', 'Cancelled'].map(s => `<option ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                    </select>
+                    <input id="ord-date-${idx}" type="text" placeholder="Est. Date" value="${o.estDate || ''}" class="px-2 py-1.5 rounded border border-gold/50" />
+                    <input id="ord-time-${idx}" type="text" placeholder="Est. Time" value="${o.estTime || ''}" class="px-2 py-1.5 rounded border border-gold/50" />
+                    <input id="ord-courier-${idx}" type="text" placeholder="Courier Name" value="${o.courier || ''}" class="px-2 py-1.5 rounded border border-gold/50" />
+                    <input id="ord-track-${idx}" type="text" placeholder="Tracking ID" value="${o.trackingId || ''}" class="px-2 py-1.5 rounded border border-gold/50" />
+                  </div>
+                  <button onclick="updateOrderDetails(${idx})" class="px-4 py-1.5 rounded-lg bg-maroon text-white font-semibold">Save Tracking Update</button>
+                </div>
+              `).join('')}
+            </div>`
+          }
+
+          <h4 class="font-serif text-lg font-bold text-maroon mb-3">Chatbot Grievances (${state.grievances.length})</h4>
+          ${state.grievances.length === 0 ? `<div class="p-4 bg-white rounded-xl border border-gold/30 text-sm text-maroon/60">No grievances logged.</div>` :
+            `<div class="space-y-2">
+              ${state.grievances.map((g, idx) => `
+                <div class="bg-white rounded-xl p-3 border border-gold/30 flex flex-wrap justify-between items-center gap-2 text-xs">
+                  <div>
+                    <strong class="text-maroon">${g.id}</strong> • ${g.customer} (${g.time})
+                    <div class="mt-0.5 text-maroon/80">${g.message}</div>
+                  </div>
+                  <button onclick="toggleGrievanceResolved(${idx})" class="px-3 py-1 rounded-full font-bold ${g.resolved ? 'bg-basil/15 text-basil' : 'bg-saffron text-white'}">
+                    ${g.resolved ? 'Resolved ✓' : 'Mark Resolved'}
+                  </button>
+                </div>
+              `).join('')}
+            </div>`
+          }
+        `;
+      } else if (activeAdminTab === 'products') {
+        const ep = editingProductId ? state.products.find(x => x.id === editingProductId) : null;
+        box.innerHTML = `
+          <form onsubmit="saveAdminProduct(event)" class="bg-white rounded-xl p-4 border border-gold/40 space-y-3 mb-6 text-xs">
+            <h4 class="font-serif text-base font-bold text-maroon">${ep ? 'Edit Product' : 'Add New Product'}</h4>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <input id="ap-name" required placeholder="Product Name" value="${ep ? ep.name : ''}" class="px-3 py-2 rounded-lg border border-gold/50" />
+              <select id="ap-sec" class="px-3 py-2 rounded-lg border border-gold/50">
+                ${state.sections.map(s => `<option value="${s.id}" ${ep && ep.sectionId === s.id ? 'selected' : ''}>${s.name}</option>`).join('')}
+              </select>
+              <input id="ap-days" type="number" required placeholder="Shelf Life (Days)" value="${ep ? ep.shelfLifeDays : 30}" class="px-3 py-2 rounded-lg border border-gold/50" />
+              <input id="ap-p250" type="number" required placeholder="250g Price (₹)" value="${ep ? ep.prices['250g'] : ''}" class="px-3 py-2 rounded-lg border border-gold/50" />
+              <input id="ap-p500" type="number" required placeholder="500g Price (₹)" value="${ep ? ep.prices['500g'] : ''}" class="px-3 py-2 rounded-lg border border-gold/50" />
+              <input id="ap-p1000" type="number" required placeholder="1kg Price (₹)" value="${ep ? ep.prices['1kg'] : ''}" class="px-3 py-2 rounded-lg border border-gold/50" />
+            </div>
+            <input id="ap-desc" required placeholder="Short description" value="${ep ? ep.desc : ''}" class="w-full px-3 py-2 rounded-lg border border-gold/50" />
+            <input id="ap-ing" required placeholder="Ingredients (comma separated)" value="${ep ? ep.ingredients : ''}" class="w-full px-3 py-2 rounded-lg border border-gold/50" />
+            <input id="ap-stor" required placeholder="Storage instructions" value="${ep ? ep.storage : ''}" class="w-full px-3 py-2 rounded-lg border border-gold/50" />
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="flex items-center gap-1.5 font-semibold text-maroon">
+                <input id="ap-stock" type="checkbox" ${!ep || ep.inStock ? 'checked' : ''} /> In Stock
+              </label>
+              <input id="ap-img-file" type="file" accept="image/*" onchange="compressProductImg(event)" class="text-xs" />
+              <input id="ap-img-data" type="hidden" value="${ep ? ep.image : 'https://placehold.co/500x360/6B1D1D/FFF8F0?text=Swad+ke+Parkhi'}" />
+            </div>
+            <div class="flex gap-2">
+              <button type="submit" class="px-4 py-2 rounded-lg bg-saffron text-white font-bold">${ep ? 'Update Product' : 'Add Product'}</button>
+              ${ep ? `<button type="button" onclick="editingProductId=null; renderAdminContent();" class="px-4 py-2 rounded-lg bg-maroon/10 text-maroon font-bold">Cancel</button>` : ''}
+            </div>
+          </form>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${state.products.map(p => `
+              <div class="bg-white rounded-xl p-3 border border-gold/30 flex gap-3 items-start text-xs">
+                <img src="${p.image}" class="w-16 h-16 rounded-lg object-cover shrink-0" />
+                <div class="flex-1 min-w-0">
+                  <div class="font-bold text-maroon truncate">${p.name}</div>
+                  <div class="text-maroon/70">₹${p.prices['250g']} / ₹${p.prices['500g']} / ₹${p.prices['1kg']}</div>
+                  <div class="text-basil font-semibold">${p.shelfLifeDays} days fresh</div>
+                  <div class="flex gap-2 mt-1.5">
+                    <button onclick="editingProductId='${p.id}'; renderAdminContent();" class="text-saffron font-bold hover:underline">Edit</button>
+                    <button onclick="deleteProduct('${p.id}')" class="text-red-600 font-bold hover:underline">Delete</button>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (activeAdminTab === 'sections') {
+        box.innerHTML = `
+          <form onsubmit="addSection(event)" class="flex gap-2 mb-5">
+            <input id="newSecName" required placeholder="New section name (e.g. Festive Combos)" class="flex-1 px-3.5 py-2 rounded-xl border border-gold/50 bg-white text-sm" />
+            <button type="submit" class="px-5 py-2 rounded-xl bg-saffron text-white text-sm font-bold">Add Section</button>
+          </form>
+          <div class="space-y-2">
+            ${state.sections.map(s => `
+              <div class="bg-white rounded-xl p-3 border border-gold/30 flex justify-between items-center text-sm">
+                <span class="font-bold text-maroon">${s.name}</span>
+                <button onclick="deleteSection('${s.id}')" class="px-3 py-1 rounded-lg bg-red-50 text-red-600 text-xs font-bold hover:bg-red-100">Delete</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (activeAdminTab === 'settings') {
+        const s = state.settings;
+        box.innerHTML = `
+          <form onsubmit="saveAdminSettings(event)" class="space-y-4 text-xs bg-white p-5 rounded-xl border border-gold/40">
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div><label class="font-bold block mb-1">Brand Name</label><input id="st-brand" value="${s.brandName}" class="w-full px-3 py-2 rounded-lg border border-gold/50" /></div>
+              <div><label class="font-bold block mb-1">Location</label><input id="st-loc" value="${s.location}" class="w-full px-3 py-2 rounded-lg border border-gold/50" /></div>
+              <div class="sm:col-span-2"><label class="font-bold block mb-1">Announcement Bar Text</label><input id="st-ann" value="${s.announcement}" class="w-full px-3 py-2 rounded-lg border border-gold/50" /></div>
+              <div class="sm:col-span-2"><label class="font-bold block mb-1">Hero Headline</label><input id="st-hhead" value="${s.heroHeadline}" class="w-full px-3 py-2 rounded-lg border border-gold/50" /></div>
+              <div class="sm:col-span-2"><label class="font-bold block mb-1">Hero Subheadline</label><textarea id="st-hsub" rows="2" class="w-full px-3 py-2 rounded-lg border border-gold/50">${s.heroSubheadline}</textarea></div>
+              <div><label class="font-bold block mb-1">Shipping Fee (₹)</label><input id="st-ship" type="number" value="${s.shippingFee}" class="w-full px-3 py-2 rounded-lg border border-gold/50" /></div>
+              <div><label class="font-bold block mb-1">Free Shipping Threshold (₹)</label><input id="st-free" type="number" value="${s.freeShippingThreshold}" class="w-full px-3 py-2 rounded-lg border border-gold/50" /></div>
+              <div class="sm:col-span-2"><label class="font-bold block mb-1">About the Owner Bio</label><textarea id="st-bio" rows="3" class="w-full px-3 py-2 rounded-lg border border-gold/50">${s.ownerBio}</textarea></div>
+              <div><label class="font-bold block mb-1">Owner Email</label><input id="st-email" value="${s.ownerEmail}" class="w-full px-3 py-2 rounded-lg border border-gold/50" /></div>
+              <div><label class="font-bold block mb-1">Grievance Redressal Number</label><input id="st-griev" value="${s.grievanceNumber}" class="w-full px-3 py-2 rounded-lg border border-gold/50" /></div>
+              <div><label class="font-bold block mb-1">Owner 1 Phone</label><input id="st-o1p" value="${s.owner1Phone}" class="w-full px-3 py-2 rounded-lg border border-gold/50" /></div>
+              <div><label class="font-bold block mb-1">Owner 1 WhatsApp (digits with 91)</label><input id="st-o1w" value="${s.owner1Wa}" class="w-full px-3 py-2 rounded-lg border border-gold/50" /></div>
+              <div><label class="font-bold block mb-1">Owner 2 Phone</label><input id="st-o2p" value="${s.owner2Phone}" class="w-full px-3 py-2 rounded-lg border border-gold/50" /></div>
+              <div><label class="font-bold block mb-1">Owner 2 WhatsApp (digits with 91)</label><input id="st-o2w" value="${s.owner2Wa}" class="w-full px-3 py-2 rounded-lg border border-gold/50" /></div>
+              <div><label class="font-bold block mb-1">Instagram Handle</label><input id="st-igh" value="${s.instagramHandle}" class="w-full px-3 py-2 rounded-lg border border-gold/50" /></div>
+              <div><label class="font-bold block mb-1">Instagram URL</label><input id="st-igu" value="${s.instagramUrl}" class="w-full px-3 py-2 rounded-lg border border-gold/50" /></div>
+              <div><label class="font-bold block mb-1">UPI ID (GPay/PhonePe/Paytm)</label><input id="st-upi" value="${s.upiId}" class="w-full px-3 py-2 rounded-lg border border-gold/50" /></div>
+              <div><label class="font-bold block mb-1">Admin Password</label><input id="st-pass" value="${s.adminPassword}" class="w-full px-3 py-2 rounded-lg border border-gold/50" /></div>
+              <div>
+                <label class="font-bold block mb-1">Upload Owner Photo</label>
+                <input type="file" accept="image/*" onchange="compressSettingImg(event, 'ownerPhoto')" class="text-xs" />
+              </div>
+              <div>
+                <label class="font-bold block mb-1">Upload UPI QR Code Image</label>
+                <input type="file" accept="image/*" onchange="compressSettingImg(event, 'upiQrImage')" class="text-xs" />
+              </div>
+            </div>
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-white font-bold text-sm">Save All Settings</button>
+          </form>
+        `;
+      }
+    }
+
+    function updateOrderDetails(idx) {
+      const o = state.orders[idx];
+      o.status = document.getElementById(`ord-status-${idx}`).value;
+      o.estDate = document.getElementById(`ord-date-${idx}`).value.trim();
+      o.estTime = document.getElementById(`ord-time-${idx}`).value.trim();
+      o.courier = document.getElementById(`ord-courier-${idx}`).value.trim();
+      o.trackingId = document.getElementById(`ord-track-${idx}`).value.trim();
+      saveState();
+      showToast(`Order ${o.id} updated!`);
+    }
+
+    function toggleGrievanceResolved(idx) {
+      state.grievances[idx].resolved = !state.grievances[idx].resolved;
+      saveState();
+      renderAdminContent();
+    }
+
+    function exportOrdersCsv() {
+      const headers = ['OrderID', 'Date', 'CustomerName', 'Mobile', 'Address', 'Total', 'Status', 'UTR', 'Courier', 'TrackingID'];
+      const rows = state.orders.map(o => [o.id, o.createdAt, o.customer.name, o.customer.phone, `"${o.customer.address.replace(/"/g, '""')}"`, o.total, o.status, o.utr, o.courier, o.trackingId].join(','));
+      const csv = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'swad_ke_parkhi_orders.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function compressImageFile(file, maxW, callback) {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          callback(canvas.toDataURL('image/jpeg', 0.72));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function compressProductImg(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImageFile(file, 500, dataUrl => {
+        document.getElementById('ap-img-data').value = dataUrl;
+        showToast('Product image ready!');
+      });
+    }
+
+    function compressSettingImg(e, field) {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImageFile(file, 360, dataUrl => {
+        state.settings[field] = dataUrl;
+        saveState();
+        renderSiteSettings();
+        showToast('Image uploaded & saved!');
+      });
+    }
+
+    function saveAdminProduct(e) {
+      e.preventDefault();
+      const prod = {
+        id: editingProductId || ('p' + Date.now()),
+        name: document.getElementById('ap-name').value.trim(),
+        sectionId: document.getElementById('ap-sec').value,
+        shelfLifeDays: Number(document.getElementById('ap-days').value),
+        prices: {
+          '250g': Number(document.getElementById('ap-p250').value),
+          '500g': Number(document.getElementById('ap-p500').value),
+          '1kg': Number(document.getElementById('ap-p1000').value)
+        },
+        desc: document.getElementById('ap-desc').value.trim(),
+        ingredients: document.getElementById('ap-ing').value.trim(),
+        storage: document.getElementById('ap-stor').value.trim(),
+        inStock: document.getElementById('ap-stock').checked,
+        image: document.getElementById('ap-img-data').value
+      };
+      if (editingProductId) {
+        const idx = state.products.findIndex(x => x.id === editingProductId);
+        if (idx >= 0) state.products[idx] = prod;
+        editingProductId = null;
+      } else {
+        state.products.unshift(prod);
+      }
+      saveState();
+      renderProducts();
+      renderAdminContent();
+      showToast('Product saved!');
+    }
+
+    function deleteProduct(id) {
+      state.products = state.products.filter(x => x.id !== id);
+      saveState();
+      renderProducts();
+      renderAdminContent();
+      showToast('Product deleted.');
+    }
+
+    function addSection(e) {
+      e.preventDefault();
+      const name = document.getElementById('newSecName').value.trim();
+      if (!name) return;
+      state.sections.push({ id: 'sec-' + Date.now(), name });
+      saveState();
+      renderCategoryTabs();
+      renderAdminContent();
+      showToast('Section added!');
+    }
+
+    function deleteSection(id) {
+      state.sections = state.sections.filter(s => s.id !== id);
+      if (activeCategory === id) activeCategory = 'all';
+      saveState();
+      renderCategoryTabs();
+      renderProducts();
+      renderAdminContent();
+      showToast('Section deleted.');
+    }
+
+    function saveAdminSettings(e) {
+      e.preventDefault();
+      const s = state.settings;
+      s.brandName = document.getElementById('st-brand').value.trim();
+      s.location = document.getElementById('st-loc').value.trim();
+      s.announcement = document.getElementById('st-ann').value.trim();
+      s.heroHeadline = document.getElementById('st-hhead').value.trim();
+      s.heroSubheadline = document.getElementById('st-hsub').value.trim();
+      s.shippingFee = Number(document.getElementById('st-ship').value);
+      s.freeShippingThreshold = Number(document.getElementById('st-free').value);
+      s.ownerBio = document.getElementById('st-bio').value.trim();
+      s.ownerEmail = document.getElementById('st-email').value.trim();
+      s.grievanceNumber = document.getElementById('st-griev').value.trim();
+      s.owner1Phone = document.getElementById('st-o1p').value.trim();
+      s.owner1Wa = document.getElementById('st-o1w').value.trim();
+      s.owner2Phone = document.getElementById('st-o2p').value.trim();
+      s.owner2Wa = document.getElementById('st-o2w').value.trim();
+      s.instagramHandle = document.getElementById('st-igh').value.trim();
+      s.instagramUrl = document.getElementById('st-igu').value.trim();
+      s.upiId = document.getElementById('st-upi').value.trim();
+      s.adminPassword = document.getElementById('st-pass').value.trim() || 'swad2026';
+      saveState();
+      renderSiteSettings();
+      showToast('All settings saved!');
+    }
+
+    function resetAllData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      cart = [];
+      updateCartBadge();
+      renderSiteSettings();
+      renderCategoryTabs();
+      renderProducts();
+      renderAdminContent();
+      showToast('Store reset to default data.');
+    }
+
+    // INIT
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+      renderSiteSettings();
+      renderCategoryTabs();
+      renderProducts();
+      updateCartBadge();
+    });
+  </script>
+</body>
+</html>
